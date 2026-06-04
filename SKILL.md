@@ -2,15 +2,17 @@
 name: polymedia-review-skill
 description: >
   AI agent skill for writing deep review notes on books, games, movies, and
-  music in Obsidian format. Built on Socrates' maieutics (산파술) — instead of
-  giving the user critic-style answers, the skill *interviews* them to draw out
-  the thinking already inside, scores it on a 4-dimension rubric
-  (craft / narrative / impact / rewatch), and renders the result through
-  per-medium templates.
+  music in markdown format — auto-adapts to Obsidian, Logseq, Notion, Bear, or
+  plain markdown depending on detected note system. Built on Socrates'
+  maieutics (산파술) — instead of giving the user critic-style answers, the
+  skill *interviews* them to draw out the thinking already inside, scores it
+  on a 4-dimension rubric (craft / narrative / impact / rewatch), and renders
+  the result through per-medium templates.
 
-  This skill focuses solely on Obsidian-format note creation. To convert the
-  resulting note into a blog post (Naver Blog · Tistory · Velog), use the
-  separate companion skill `review-myblog-converter`.
+  This skill focuses solely on markdown note creation (with per-system
+  adapters). To convert the resulting note into a blog post (Naver Blog ·
+  Tistory · Velog), use the separate companion skill
+  `review-myblog-converter`.
 
   ALWAYS trigger this skill when the user signals one of:
   (1) "write a review for X" / "리뷰 써줘" / "[作品] レビュー" / "[作品] 评论"
@@ -285,13 +287,30 @@ Phase 1~2 대화 흐름을 분석해 사용자의 *문체 결*을 추출 → 매
 
 옵시디언이든, 일반 마크다운 도구든, 그냥 폴더든 — 노트 형식 자체는 어디서든 그대로 쓸 수 있다. 스킬이 옵시디언 사용을 *강제*하지 않는다.
 
-### 옵시디언을 쓴다면 (선택적 보너스)
+### 노트 시스템 감지·어댑터
 
-이 스킬의 노트 형식(frontmatter + wikilink + 태그)은 옵시디언과 자연스럽게 어울린다. 옵시디언 사용자에게 추가로 제공되는 효과:
+이 스킬은 어떤 노트 시스템에서도 동작한다. 작업 디렉토리에서 시그널을 감지하면 해당 시스템 컨벤션을 *추가로* 적용한다. 시그널이 없으면 기본 마크다운(아래 "일반 마크다운 케이스") 그대로 — 어떤 도구에서도 깨지지 않는다.
 
-- **위키링크 그래프**: 매체별 템플릿이 저자·감독·아티스트 등을 `[[이름]]`으로 연결
-- **계층 태그 필터링**: `tags: [book, book/심리학, 작가/유발하라리]` 형태 권장
-- **dataview 쿼리**: `revisited_at`, `rating`, 4차원 점수가 frontmatter에 들어가므로 자동 정렬 가능
+| 시그널 | 감지된 시스템 | 적용 케이스 |
+|---|---|---|
+| `.obsidian/` 폴더 존재 | 옵시디언 vault | 옵시디언 케이스 |
+| `.claude/skills/obsidian-write/SKILL.md` 존재 | 옵시디언 vault + vault local 컨벤션 | obsidian-write가 정의한 컨벤션 *우선*. 충돌 시 그쪽이 권위 |
+| `logseq/` 또는 `.logseq` | Logseq graph | Logseq 케이스 |
+| `notion.toml`, `.notion`, 또는 Notion export | Notion | Notion 케이스 |
+| `.bear-app` 또는 Bear export | Bear | Bear 케이스 |
+| 위 어느 것도 없음 | 일반 마크다운 | 일반 마크다운 케이스 (기본값) |
+
+감지된 시스템이 여러 개면(예: 옵시디언 vault 안에 obsidian-write SKILL.md), **더 구체적인 시그널이 권위** — vault local 컨벤션 > 옵시디언 기본 > 일반.
+
+#### 옵시디언 케이스
+
+- **경로**: vault에 PARA 구조가 있으면 `PARA/3. Resource/{매체}/리뷰/{title}.md` 권장 (Tiago Forte PARA 방법론). 없으면 기본 `{매체}/{title}.md`
+- **frontmatter sticker**: `sticker: emoji//{유니코드 hex(소문자)}` 추가. 매체별 추천: book `1f4d6` (📖) / game `1f3ae` (🎮) / movie `1f3ac` (🎬) / music `1f3b5` (🎵)
+- **태그**: 디렉토리명과 동일한 태그는 피함 (`book/` 폴더 안이면 `#book` 중복). 5축 모델 권장 — Status(`#복습-필요`) / Type(`#review-note`) / Domain(`#심리학`) / Topic(`#딥러닝`) / Context(`#review-2026q2`)
+- **heading**: `##`(h2)부터 시작, `####`(h4)로 끝. `#`(h1) 사용 X — Obsidian Inline Title이 파일명을 h1으로 자동 표시하므로 본문 h1은 중복
+- **강조 깨짐 룰** (한국어 노트 중요): CommonMark flanking 규칙 — 닫는 `**` 안쪽에 문장부호(`"` `)` `.` `,` 등) + 바깥쪽에 한글 조사(`이다`, `의`, `과` 등) 조합이면 강조가 죽음. `**활용(exploitation)**과` ❌ → `**활용**(exploitation)과` ✅
+- **위키링크 그래프**: 저자·감독·아티스트는 `[[이름]]`으로. 그래프뷰에서 작품 묶음 형성
+- **dataview**: frontmatter의 `rating`·`craft`·`narrative` 등을 활용
 
    ````markdown
    ```dataview
@@ -302,9 +321,42 @@ Phase 1~2 대화 흐름을 분석해 사용자의 *문체 결*을 추출 → 매
    ```
    ````
 
-→ 자기 9점 이상 책 자동 정렬. Anchor List 운영과 연결.
+vault에 `.claude/skills/obsidian-write/SKILL.md`가 있으면 그게 권위 — 위 항목과 충돌하면 vault local 컨벤션 우선 적용.
 
-옵시디언 안 쓰면 위키링크는 일반 텍스트로, dataview 코드블록은 그냥 무시되는 것뿐 — 노트 자체는 깨지지 않는다.
+#### 일반 마크다운 케이스 (기본값)
+
+- **경로**: `{매체}/{title}.md` (예: `book/사피엔스.md`)
+- **frontmatter**: 기본 필드만 (sticker 생략). 어떤 마크다운 도구·정적 사이트 생성기에서도 깨지지 않음
+- **태그**: 자유 형식. `tags: [book, 심리학, 유발-하라리]` 등 평면 또는 계층 자유
+- **heading**: `#`(h1) 자유 사용 가능
+- **위키링크**: `[[...]]`는 일반 텍스트로 보임 — 작품명만 평면 유지 권장 (`[[이름]]` 대신 `이름`)
+- **강조 깨짐 룰**: 한국어 노트면 옵시디언 케이스의 규칙 동일하게 권장 (한국어 + 마크다운 파서 공통 문제)
+
+#### Logseq 케이스
+
+- frontmatter 대신 페이지 상단 `property:: value` 형식
+- 위키링크 `[[...]]` 그대로 호환 (블록 참조 `((...))`도 가능)
+- 태그는 본문 안 `#tag` (frontmatter 태그 X)
+- heading은 outline 기반이라 들여쓰기로 위계 표현. `##` 헤더도 OK
+- 파일 위치: `pages/{title}.md` (Logseq 관습)
+
+#### Notion 케이스
+
+- frontmatter는 import 시 페이지 속성으로 매핑됨
+- 위키링크 `[[...]]`는 Notion 페이지 링크와 다른 syntax → 평면 텍스트로 변환 권장
+- 태그는 multi-select 속성으로
+- `dataview` 코드 블록은 무시됨 — Notion의 데이터베이스 뷰가 대체
+
+#### Bear 케이스
+
+- frontmatter 미지원 — 메타는 본문 상단 인라인 또는 별도 노트
+- 태그는 본문 안 `#tag` 형식 (네스트 가능: `#book/심리학`)
+- 위키링크 `[[...]]`는 평면 텍스트로
+- 첨부 이미지는 Bear 라이브러리에 sync — 외부 경로 사용 시 주의
+
+---
+
+각 시스템 특화 후처리는 사용자가 직접 하거나 별도 컨버터 스킬을 만들면 자동화 가능. 이 스킬의 본질(산파술 인터뷰 + 4D 루브릭)은 어떤 시스템에서도 동일하게 작동한다.
 
 ---
 

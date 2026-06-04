@@ -1,9 +1,9 @@
 # polymedia-review-skill
 
 > AI agent skill for writing deep review notes on books, games, movies, and music
-> in Obsidian format. Built on Socrates' **maieutic**s (**산파술**): the skill
-> interviews you to draw out the thinking already inside, instead of dumping
-> critic-style answers on you.
+> in markdown — auto-adapts to **Obsidian, Logseq, Notion, Bear, or plain markdown**.
+> Built on Socrates' **maieutic**s (**산파술**): the skill interviews you to draw
+> out the thinking already inside, instead of dumping critic-style answers on you.
 >
 > _Blog post conversion is handled by a companion skill, [`review-myblog-converter`](https://github.com/rhino-ty/review-myblog-converter)._
 
