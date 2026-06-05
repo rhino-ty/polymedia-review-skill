@@ -34,6 +34,7 @@
 - **두 가지 노트 작성 모드**
   - 모드 A: 구조 + 키워드 메모 (사용자가 직접 채움)
   - 모드 B: 사용자 문체 분석 후 대신 초안 작성
+- **노트 시스템 자동 감지** — 작업 디렉토리에서 Obsidian / Logseq / Notion / Bear / 일반 마크다운 시그널을 감지해 시스템별 컨벤션 적용. vault에 [`obsidian-write`](https://github.com/rhino-ty/obsidian-write) 스킬이 설치돼있으면 그 컨벤션이 *권위*로 동작 (헤더 깊이, 강조 깨짐 가드, sticker, PARA 경로 등)
 
 > **블로그 변환은 별도 스킬**: 이 스킬에서 만든 노트를 네이버 블로그·티스토리·벨로그용 글로 변환하고 싶으면 [`review-myblog-converter`](https://github.com/rhino-ty/review-myblog-converter) 스킬을 사용하세요.
 
