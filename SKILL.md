@@ -2,56 +2,20 @@
 name: polymedia-review-skill
 description: >
   AI agent skill for writing deep review notes on books, games, movies, and
-  music in markdown format — auto-adapts to Obsidian, Logseq, Notion, Bear, or
-  plain markdown depending on detected note system. Built on Socrates'
-  maieutics (산파술) — instead of giving the user critic-style answers, the
-  skill *interviews* them to draw out the thinking already inside, scores it
-  on a 4-dimension rubric (craft / narrative / impact / rewatch), and renders
-  the result through per-medium templates.
-
-  This skill focuses solely on markdown note creation (with per-system
-  adapters). To convert the resulting note into a blog post (Naver Blog ·
-  Tistory · Velog), use the separate companion skill
-  `review-myblog-converter`.
-
-  ALWAYS trigger this skill when the user signals one of:
-  (1) "write a review for X" / "리뷰 써줘" / "[作品] レビュー" / "[作品] 评论"
-  (2) "just finished / watched / read / played / listened to" + work
-  (3) "let's organize this" / "감상 정리" / "노트로 만들자"
-  (4) Book / game / movie / music title + intent to evaluate or archive
-  (5) "let's unpack what I felt about this work"
-
-  Triggers (multi-lingual):
-  EN: review, write a review, review note, obsidian note, just finished,
-      just watched, just read, just played, just listened, book review,
-      movie review, game review, album review, rate this,
-      maieutics, socratic interview
-  KO: 리뷰, 리뷰 써줘, 리뷰 노트, 노트, 감상, 감상 정리, 정리, 평점, 별점,
-      작품 정리, 옵시디언, 다 봤어, 다 읽었어, 다 깼어, 들었어,
-      산파, 산파술
-  JA: レビュー, レビューを書いて, 感想, 感想ノート, ノート, 評価, 採点,
-      観終わった, 読み終わった, クリアした, 聴いた, Obsidianに整理,
-      産婆術
-  ZH: 评论, 写评论, 笔记, 感想, 整理, 评分, 打分, 看完了, 读完了,
-      通关了, 听完了, 助产术
-  ES: reseña, escribir reseña, nota, impresión, calificación, puntuación,
-      acabo de ver, acabo de leer, acabo de jugar, acabo de escuchar,
-      mayéutica
-  FR: critique, écrire une critique, note, impression, évaluation, notation,
-      je viens de voir, je viens de lire, je viens de jouer,
-      je viens d'écouter, maïeutique
-  DE: Rezension, Rezension schreiben, Notiz, Eindruck, Bewertung, Benotung,
-      gerade gesehen, gerade gelesen, gerade gespielt, gerade gehört,
-      Mäeutik
-  IT: recensione, scrivere una recensione, nota, impressione, valutazione,
-      voto, ho appena visto, ho appena letto, ho appena giocato,
-      ho appena ascoltato, maieutica
-
-  Do NOT trigger for: simple star-rating requests with no reflection,
-  academic / scholarly literary criticism, plain plot-summary lookups,
-  mass review generation for SEO, spoiler-heavy synopses, works the user
-  has not yet experienced, or blog post conversion (use
-  `review-myblog-converter` instead).
+  music in markdown, auto-adapting to Obsidian, Logseq, Notion, Bear, or plain
+  markdown. Built on Socrates' maieutics (산파술): instead of giving
+  critic-style answers, it interviews the user to draw out the thinking already
+  inside, scores it on a per-medium rubric, and renders the note through
+  per-medium templates. Use when the user asks to write a review, says they
+  just finished / watched / read / played / listened to a work, or wants to
+  organize or rate their impressions of a book, game, movie, or album.
+  Triggers: review, review note, just finished, rate this, 리뷰 써줘, 감상 정리,
+  다 봤어, 다 읽었어, 다 깼어, レビュー, 感想, 评论, 写评论, reseña, critique,
+  Rezension, recensione, maieutics, 산파술. Do NOT trigger for star-rating-only
+  requests, academic criticism, plot lookups, mass SEO reviews, or works the
+  user has not experienced; for blog post conversion use
+  `review-myblog-converter`. Full multilingual trigger list: "When to use" in
+  the body.
 ---
 
 # Review Note — 산파술(Maieutics) 인터뷰
@@ -357,6 +321,35 @@ vault에 `.claude/skills/obsidian-write/SKILL.md`가 있으면 그게 권위 —
 ---
 
 각 시스템 특화 후처리는 사용자가 직접 하거나 별도 컨버터 스킬을 만들면 자동화 가능. 이 스킬의 본질(산파술 인터뷰 + 4D 루브릭)은 어떤 시스템에서도 동일하게 작동한다.
+
+---
+
+## When to use
+
+이 스킬은 마크다운 노트 작성(시스템별 어댑터 포함)만 맡는다. 결과 노트를 블로그 글(네이버 블로그 · 티스토리 · 벨로그)로 바꾸는 일은 별도 스킬 `review-myblog-converter` 가 한다.
+
+다음 신호 중 하나면 트리거한다:
+
+1. "write a review for X" / "리뷰 써줘" / "[作品] レビュー" / "[作品] 评论"
+2. "just finished / watched / read / played / listened to" + 작품
+3. "let's organize this" / "감상 정리" / "노트로 만들자"
+4. 책 / 게임 / 영화 / 음악 제목 + 평가·보관 의도
+5. "let's unpack what I felt about this work"
+
+**Triggers (multi-lingual)**
+
+| Lang | Keywords |
+|------|----------|
+| EN | review, write a review, review note, obsidian note, just finished, just watched, just read, just played, just listened, book review, movie review, game review, album review, rate this, maieutics, socratic interview |
+| KO | 리뷰, 리뷰 써줘, 리뷰 노트, 노트, 감상, 감상 정리, 정리, 평점, 별점, 작품 정리, 옵시디언, 다 봤어, 다 읽었어, 다 깼어, 들었어, 산파, 산파술 |
+| JA | レビュー, レビューを書いて, 感想, 感想ノート, ノート, 評価, 採点, 観終わった, 読み終わった, クリアした, 聴いた, Obsidianに整理, 産婆術 |
+| ZH | 评论, 写评论, 笔记, 感想, 整理, 评分, 打分, 看完了, 读完了, 通关了, 听完了, 助产术 |
+| ES | reseña, escribir reseña, nota, impresión, calificación, puntuación, acabo de ver, acabo de leer, acabo de jugar, acabo de escuchar, mayéutica |
+| FR | critique, écrire une critique, note, impression, évaluation, notation, je viens de voir, je viens de lire, je viens de jouer, je viens d'écouter, maïeutique |
+| DE | Rezension, Rezension schreiben, Notiz, Eindruck, Bewertung, Benotung, gerade gesehen, gerade gelesen, gerade gespielt, gerade gehört, Mäeutik |
+| IT | recensione, scrivere una recensione, nota, impressione, valutazione, voto, ho appena visto, ho appena letto, ho appena giocato, ho appena ascoltato, maieutica |
+
+**Do NOT trigger for**: 사유 없는 단순 별점 요청, 학술적 평론·문학 비평, 줄거리 단순 조회, SEO 용 대량 리뷰 생성, 스포일러 위주 요약, 사용자가 아직 경험하지 않은 작품, 블로그 글 변환(`review-myblog-converter` 사용).
 
 ---
 
