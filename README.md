@@ -1,7 +1,7 @@
 # polymedia-review-skill
 
 > AI agent skill for writing deep review notes on books, games, movies, and music
-> in markdown — auto-adapts to **Obsidian, Logseq, Notion, Bear, or plain markdown**.
+> in markdown — auto-adapts to **Obsidian or Logseq** vaults, and writes **Notion, Bear, or plain markdown** on request.
 > Built on Socrates' **maieutic**s (**산파술**): the skill interviews you to draw
 > out the thinking already inside, instead of dumping critic-style answers on you.
 >
@@ -34,7 +34,7 @@
 - **두 가지 노트 작성 모드**
   - 모드 A: 구조 + 키워드 메모 (사용자가 직접 채움)
   - 모드 B: 사용자 문체 분석 후 대신 초안 작성
-- **노트 시스템 자동 감지** — 작업 디렉토리에서 Obsidian / Logseq / Notion / Bear / 일반 마크다운 시그널을 감지해 시스템별 컨벤션 적용. vault에 [`obsidian-write`](https://github.com/rhino-ty/obsidian-write) 스킬이 설치돼있으면 그 컨벤션이 *권위*로 동작 (헤더 깊이, 강조 깨짐 가드, sticker, PARA 경로 등)
+- **노트 시스템 감지** — 작업 디렉토리에서 Obsidian / Logseq 시그널을 감지해 시스템별 컨벤션 적용. Notion·Bear는 로컬 폴더가 없어 감지할 수 없으므로, 사용자가 말하면 가져오기용 마크다운으로 쓴다. vault에 [`obsidian-write`](https://github.com/rhino-ty/obsidian-write) 스킬이 설치돼있으면 그 컨벤션이 *권위*로 동작 (헤더 깊이, 강조 깨짐 가드, sticker, PARA 경로 등)
 
 > **블로그 변환은 별도 스킬**: 이 스킬에서 만든 노트를 네이버 블로그·티스토리·벨로그용 글로 변환하고 싶으면 [`review-myblog-converter`](https://github.com/rhino-ty/review-myblog-converter) 스킬을 사용하세요.
 
@@ -86,7 +86,7 @@ Phase 1: 1차 질문 dump (한 번에)
   ↓
 Phase 2: 대화형 파고들기 (왜? + 감정 어휘 거들기)
   ↓
-Phase 3: 노트 생성 — 모드 A (구조+키워드) or 모드 B (문체 모방)
+Phase 3: 평점 받기 → 노트 생성 — 모드 A (구조+키워드) or 모드 B (문체 모방)
 ```
 
 블로그용으로도 올리고 싶으면 → [`review-myblog-converter`](https://github.com/rhino-ty/review-myblog-converter) 로 옵시디언 노트를 입력.

@@ -17,7 +17,7 @@ description: >
   `review-myblog-converter`.
 metadata:
   author: rhino-ty
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Review Note — 산파술(Maieutics) 인터뷰
