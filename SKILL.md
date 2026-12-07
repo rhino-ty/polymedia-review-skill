@@ -254,13 +254,20 @@ Phase 1~2 대화 흐름을 분석해 사용자의 *문체 결*을 추출 → 매
 
 - 예: `book/사피엔스.md`, `game/킹덤 컴 딜리버런스 2.md`, `movie/기생충.md`, `music/Dawn FM.md`
 - 매체 폴더 없으면 자동 생성
+- 제목의 `/ \ : * ? " < > |` 는 파일명에서 빼거나 바꾼다 (`Mission: Impossible` → `Mission - Impossible`). 맥·윈도우에서 경로가 깨지고, 옵시디언은 `:` 가 든 파일명을 거부한다. 원제는 frontmatter `title`에 그대로 둔다
+- 같은 경로에 노트가 이미 있으면 덮어쓰지 않는다. 재평가인지 묻고, 재평가면 원래 점수는 두고 본문 끝 `## 재평가 (YYYY-MM-DD)` 절에 새 점수·근거를 쓰고 `revisited_at`을 채운다
+
+### Frontmatter 채우기
+
+- 감독·저자·개발사·연도처럼 확실히 아는 사실은 Claude가 채워도 된다. 페이지 수·러닝타임처럼 확실하지 않은 값은 비워 둔다 (지어낸 메타데이터는 dataview 집계를 조용히 오염시킨다)
+- `consumed_at`·`playtime`·`platform`·`status`처럼 사용자 경험에 속한 값은 사용자에게 묻거나 비워 둔다
 
 ### 저장 위치 정책 (agent-agnostic)
 
 어떤 AI agent (Claude Code / Cursor / Codex / Gemini CLI / 웹 샌드박스 등) 에서도 동작해야 한다. 다음 우선순위로 결정:
 
 1. **사용자가 명시한 경로가 있으면** 그걸 씀
-2. **현재 작업 디렉토리가 명확하면** 그 아래 `{매체}/{title}.md`로 자동 저장
+2. **작업 디렉토리가 노트 저장소면** (아래 표의 시그널이 있으면) 그 아래로 자동 저장. 코드 저장소나 홈 디렉토리에 리뷰 폴더를 만들지 않는다
 3. **위치 애매하면 제안하고 확인받기**:
 
    > '`{현재경로}/{매체}/{title}.md`로 저장할까? 다른 데 원하면 알려줘.
@@ -293,13 +300,12 @@ Phase 1~2 대화 흐름을 분석해 사용자의 *문체 결*을 추출 → 매
 - **heading**: `##`(h2)부터 시작, `####`(h4)로 끝. `#`(h1) 사용 X — Obsidian Inline Title이 파일명을 h1으로 자동 표시하므로 본문 h1은 중복
 - **강조 깨짐 룰** (한국어 노트 중요): CommonMark flanking 규칙 — 닫는 `**` 안쪽에 문장부호(`"` `)` `.` `,` 등) + 바깥쪽에 한글 조사(`이다`, `의`, `과` 등) 조합이면 강조가 죽음. `**활용(exploitation)**과` ❌ → `**활용**(exploitation)과` ✅
 - **위키링크 그래프**: 저자·감독·아티스트는 `[[이름]]`으로. 그래프뷰에서 작품 묶음 형성
-- **dataview**: frontmatter의 `rating`·`craft`·`narrative` 등을 활용
+- **dataview**: 위 태그 규칙 때문에 `#book` 태그가 없을 수 있으니 태그가 아니라 frontmatter `type`으로 고른다. 게임은 열이 다르다 (`systems`, `replay`, 5점)
 
    ````markdown
    ```dataview
    TABLE rating, craft, narrative, impact, rewatch
-   FROM #book
-   WHERE rating >= 9
+   WHERE type = "book" AND rating >= 9
    SORT rating DESC
    ```
    ````
