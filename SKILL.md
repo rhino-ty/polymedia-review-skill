@@ -16,6 +16,9 @@ description: >
   user has not experienced; for blog post conversion use
   `review-myblog-converter`. Full multilingual trigger list: "When to use" in
   the body.
+metadata:
+  author: rhino-ty
+  version: "1.0.0"
 ---
 
 # Review Note — 산파술(Maieutics) 인터뷰
