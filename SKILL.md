@@ -2,8 +2,8 @@
 name: polymedia-review-skill
 description: >
   AI agent skill for writing deep review notes on books, games, movies, and
-  music in markdown, auto-adapting to Obsidian, Logseq, Notion, Bear, or plain
-  markdown. Built on Socrates' maieutics (산파술): instead of giving
+  music in markdown, auto-adapting to Obsidian or Logseq vaults (Notion, Bear
+  or plain markdown on request). Built on Socrates' maieutics (산파술): instead of giving
   critic-style answers, it interviews the user to draw out the thinking already
   inside, scores it on a per-medium rubric, and renders the note through
   per-medium templates. Use when the user asks to write a review, says they
@@ -14,8 +14,7 @@ description: >
   Rezension, recensione, maieutics, 산파술. Do NOT trigger for star-rating-only
   requests, academic criticism, plot lookups, mass SEO reviews, or works the
   user has not experienced; for blog post conversion use
-  `review-myblog-converter`. Full multilingual trigger list: "When to use" in
-  the body.
+  `review-myblog-converter`.
 metadata:
   author: rhino-ty
   version: "1.0.0"
@@ -53,18 +52,6 @@ Claude의 작품 지식은 답을 주기 위한 것이 아니라, **어떤 질�
 - ❌ 노트가 표층 감상으로만 채워짐 (분석 또는 감정 한쪽만)
 - ❌ 루브릭 점수에 *근거*가 없거나, 사용자가 매기지 않은 점수가 노트에 있음
 - ❌ 사용자가 안 한 분석을 Claude가 노트에 추가
-
----
-
-## 모델 선택
-
-이 스킬은 단순 포맷이 아니라 **맥락 추론 + 절제된 개입**이 핵심이다.
-표면 답변 아래의 의미를 읽고, 유도 없이 깊이를 끌어내는 질문 생성은 강한 추론을 요구한다.
-
-- 권장: 쓸 수 있는 가장 강한 모델 (the most capable model you have, e.g. Claude Opus)
-- 비권장: Haiku, Flash, mini 등 경량 모델
-
-Last verified: 2026-12
 
 ---
 
@@ -130,21 +117,8 @@ Last verified: 2026-12
 - 사용자 답변 중 가장 *두께가 있는* 부분에 '왜?' 던지기
 - 분석 모드와 감정 모드를 분리해서 둘 다 꺼내기
 - 유도 없이, 사용자의 언어로 다듬기
-
-#### 감정 어휘 거들기
-
-사용자가 impact 차원에서 '좋았어 / 슬펐어'에서 막힐 때만 작동.
-**사전을 던지지 말고, 한 차원씩 슬쩍 제안한다.**
-
-- 온도/무게/텍스처 (서늘한, 묵직한, 끈적한, 날선...)
-- 몸의 상태 (숨을 죽였어? 침잠했어? 휘몰아쳤어?)
-- 작품과의 거리 (빨려들었어? 거리 두고 봤어? 침투당했어?)
-
-> '이 감정 한 단어로는 안 잡히는 것 같은데, 온도로 표현하면 어땠어?'
-> '보면서 몸은 어땠어 — 숨이 막혔어, 떠밀렸어?'
-
-핵심: 사전 던지기 ❌, 한 차원씩 슬쩍 제안 ✅.
-사용자가 답하면 그 어휘로 더 풀어내게 한다.
+- impact에서 '좋았어 / 슬펐어'로 막히면 감정 어휘를 *한 차원씩* 슬쩍 제안 (Pattern 7). 어휘 목록을 통째로 던지지 않는다
+- 끝내는 신호(같은 표현 반복, 답이 짧아짐, '이 정도면 됐어')는 ref 「종료 신호」
 
 ---
 
@@ -184,14 +158,6 @@ Phase 1~2 대화 흐름을 분석해 사용자의 *문체 결*을 추출 → 매
 
 ---
 
-## 블로그 변환 (별도 스킬)
-
-이 스킬에서 만든 옵시디언 노트를 네이버 블로그·티스토리·벨로그 등 독자용 글로 변환하고 싶으면 **`review-myblog-converter`** 스킬을 사용한다.
-
-이 스킬은 *깊이 있는 사유 정리*에만 집중한다. 블로그 톤 변환은 별도 책임 영역.
-
----
-
 ## 평점 시스템
 
 ### 기본 루브릭 — 4D (10점 척도)
@@ -203,35 +169,23 @@ Phase 1~2 대화 흐름을 분석해 사용자의 *문체 결*을 추출 → 매
 | **impact** | 나에게 남긴 감정·사유의 임팩트 |
 | **rewatch** | 재경험 가치 |
 
-**종합 점수** = 모든 차원의 평균 (frontmatter `rating`에 자동 기록).
+**종합 점수** = 매긴 차원의 평균 (frontmatter `rating`).
 각 차원 점수는 본문에 **한두 줄 근거**와 함께 작성. 단순 별점이 아니라 *논증*이 되도록.
 
-### 매체별 변형 — 허용되는 것
+### 매체별 변형
 
-이 4D + 10점은 *기본 frame*이며, 매체 특성에 따라 다음이 가변이다:
-
-1. **차원 자체** — 매체에 고유한 축을 *추가*하거나, 의미 없는 축을 *N/A*(`-`로 표기)하거나, 정밀한 이름으로 *명칭 변경* 가능
-2. **차원의 해석** — 같은 `craft`라도 매체에 따라 의미가 다름 (책의 craft = 문장력, 음악의 craft = 사운드 디자인, 게임의 craft = 시청각·폴리시 등)
-3. **척도** — 매체 특성상 더 정밀하거나 거친 평가가 필요하면 변경 가능 (10점 정수 / 5점 소수 등)
-4. **N/A 환산 룰** — 어떤 축이 해당 없을 때 평균을 어떻게 낼지 (해당 축 제외 평균 / 가중치 환산 등)
-
-**원칙**:
-- 모든 변형은 *해당 매체 template 상단에서 self-document* — 무엇을 바꿨고 *왜* 바꿨는지 표로 명시
-- 매체끼리 직접 비교가 필요 없으면(개인 노트는 보통 매체별로 분리됨) 변형이 자유로움
-- 변형 후 점수는 *해당 매체 내에서*만 직접 비교 가능. 매체 간 비교는 frontmatter `rating`을 *정규화*해서
-
-각 매체별 정의·변형은 `templates/*.md` 참조. 현재 적용 사례:
-- **게임** → 5D(+`systems`) + 5점 소수 척도 + `rewatch`→`replay` 명칭 (자세한 이유는 `templates/game.md` 상단)
-- 책·영화·음악 → 변형 없음 (기본 4D + 10점 유지)
+- **게임**: 5D(+`systems`)·5점 소수·`rewatch`→`replay`·비서사 게임은 `narrative` = `-` 로 두고 나머지 평균. 이유는 `templates/game.md` 상단
+- **책·영화·음악**: 기본 4D·10점
+- 매체 간 비교는 `rating`을 10점으로 맞춘다 (게임 × 2)
 
 ### Anchor List (권장)
 
 점수 흔들림 방지를 위해 **매체별 Anchor List** 운영을 권장한다.
-`_Anchor-{매체}.md`가 작업 디렉토리 어디에도 없으면 (Glob으로 확인) 평점 단계에서 한 번 안내. 있으면 그 파일을 읽어 '이게 [내 8점 작품]보다 좋아?' 비교 질문에 쓴다:
+`_Anchor-{매체}.md`가 있으면 (Glob으로 확인) 그 파일을 읽어 '이게 [내 8점 작품]보다 좋아?' 비교 질문에 쓴다. 없으면 평점 단계에서 한 번만 안내:
 
 > '혹시 [매체] Anchor List 만들었어?
 > 매체별로 5~10개 점수 기준작 (10점·9점·8점·7점)을 정해두면 점수 흔들림이 줄어들어.
-> 안 만들었으면 옵시디언에 `_Anchor-{매체}.md` 만들어두는 거 추천.'
+> 안 만들었으면 `_Anchor-{매체}.md` 만들어두는 거 추천.'
 
 
 ### 시간차 재평가
@@ -345,52 +299,6 @@ vault에 `.claude/skills/obsidian-write/SKILL.md`가 있으면 그게 권위 —
 
 ---
 
-각 시스템 특화 후처리는 사용자가 직접 하거나 별도 컨버터 스킬을 만들면 자동화 가능. 이 스킬의 본질(산파술 인터뷰 + 4D 루브릭)은 어떤 시스템에서도 동일하게 작동한다.
+## 범위
 
----
-
-## When to use
-
-이 스킬은 마크다운 노트 작성(시스템별 어댑터 포함)만 맡는다. 결과 노트를 블로그 글(네이버 블로그 · 티스토리 · 벨로그)로 바꾸는 일은 별도 스킬 `review-myblog-converter` 가 한다.
-
-다음 신호 중 하나면 트리거한다:
-
-1. "write a review for X" / "리뷰 써줘" / "[作品] レビュー" / "[作品] 评论"
-2. "just finished / watched / read / played / listened to" + 작품
-3. "let's organize this" / "감상 정리" / "노트로 만들자"
-4. 책 / 게임 / 영화 / 음악 제목 + 평가·보관 의도
-5. "let's unpack what I felt about this work"
-
-**Triggers (multi-lingual)**
-
-| Lang | Keywords |
-|------|----------|
-| EN | review, write a review, review note, obsidian note, just finished, just watched, just read, just played, just listened, book review, movie review, game review, album review, rate this, maieutics, socratic interview |
-| KO | 리뷰, 리뷰 써줘, 리뷰 노트, 노트, 감상, 감상 정리, 정리, 평점, 별점, 작품 정리, 옵시디언, 다 봤어, 다 읽었어, 다 깼어, 들었어, 산파, 산파술 |
-| JA | レビュー, レビューを書いて, 感想, 感想ノート, ノート, 評価, 採点, 観終わった, 読み終わった, クリアした, 聴いた, Obsidianに整理, 産婆術 |
-| ZH | 评论, 写评论, 笔记, 感想, 整理, 评分, 打分, 看完了, 读完了, 通关了, 听完了, 助产术 |
-| ES | reseña, escribir reseña, nota, impresión, calificación, puntuación, acabo de ver, acabo de leer, acabo de jugar, acabo de escuchar, mayéutica |
-| FR | critique, écrire une critique, note, impression, évaluation, notation, je viens de voir, je viens de lire, je viens de jouer, je viens d'écouter, maïeutique |
-| DE | Rezension, Rezension schreiben, Notiz, Eindruck, Bewertung, Benotung, gerade gesehen, gerade gelesen, gerade gespielt, gerade gehört, Mäeutik |
-| IT | recensione, scrivere una recensione, nota, impressione, valutazione, voto, ho appena visto, ho appena letto, ho appena giocato, ho appena ascoltato, maieutica |
-
-**Do NOT trigger for**: 사유 없는 단순 별점 요청, 학술적 평론·문학 비평, 줄거리 단순 조회, SEO 용 대량 리뷰 생성, 스포일러 위주 요약, 사용자가 아직 경험하지 않은 작품, 블로그 글 변환(`review-myblog-converter` 사용).
-
----
-
-## 트리거
-
-다음 발화에서 자동 트리거:
-
-```
-- '[작품명] 리뷰 써줘'
-- '방금 [작품] 다 봤어, 정리하자'
-- '노트 만들자' + 작품 컨텍스트
-- '감상 정리'
-- '옵시디언에 [작품] 넣고 싶어'
-- 책/게임/영화/음악 작품명 + 평가·정리 의도
-```
-
-명시적 트리거 외에도 사용자가 작품에 대해 말하기 시작하고 *깊이 있는 정리*를 원하는 신호가 보이면 제안한다:
-
-> '이거 polymedia-review-skill으로 정리할까?'
+이 스킬은 경험한 작품의 사유를 꺼내 노트로 남기는 일만 한다. 다음이면 스킬을 멈추고 평범하게 응한다: 사유 없는 별점만 원할 때, 학술 평론, 줄거리·정보 조회, 대량 리뷰 생성, 아직 경험하지 않은 작품. 노트를 블로그 글(네이버 블로그·티스토리·벨로그)로 바꾸는 일은 `review-myblog-converter` 스킬이 한다.
