@@ -286,9 +286,9 @@ Phase 1~2 대화 흐름을 분석해 사용자의 *문체 결*을 추출 → 매
 | `.obsidian/` 폴더 존재 | 옵시디언 vault | 옵시디언 케이스 |
 | `.claude/skills/obsidian-write/SKILL.md` 존재 | 옵시디언 vault + vault local 컨벤션 | obsidian-write가 정의한 컨벤션 *우선*. 충돌 시 그쪽이 권위 |
 | `logseq/` 또는 `.logseq` | Logseq graph | Logseq 케이스 |
-| `notion.toml`, `.notion`, 또는 Notion export | Notion | Notion 케이스 |
-| `.bear-app` 또는 Bear export | Bear | Bear 케이스 |
 | 위 어느 것도 없음 | 일반 마크다운 | 일반 마크다운 케이스 (기본값) |
+
+Notion·Bear는 노트를 로컬 폴더에 두지 않아서 디렉토리로 감지할 수 없다. 사용자가 그쪽으로 옮긴다고 말할 때만 아래 Notion·Bear 케이스를 적용하고, 결과는 사용자가 가져오기(import)할 `.md` 파일 또는 복붙용 마크다운이다.
 
 감지된 시스템이 여러 개면(예: 옵시디언 vault 안에 obsidian-write SKILL.md), **더 구체적인 시그널이 권위** — vault local 컨벤션 > 옵시디언 기본 > 일반.
 
@@ -331,7 +331,7 @@ vault에 `.claude/skills/obsidian-write/SKILL.md`가 있으면 그게 권위 —
 
 #### Notion 케이스
 
-- frontmatter는 import 시 페이지 속성으로 매핑됨
+- Notion 기본 마크다운 가져오기가 YAML frontmatter를 페이지 속성으로 바꿔 준다는 공식 문서가 없다 (2026-12 확인, 변환은 서드파티 도구 몫). 점수·메타는 본문 상단 목록으로 남기고, 데이터베이스 속성은 사용자가 직접 매핑한다
 - 위키링크 `[[...]]`는 Notion 페이지 링크와 다른 syntax → 평면 텍스트로 변환 권장
 - 태그는 multi-select 속성으로
 - `dataview` 코드 블록은 무시됨 — Notion의 데이터베이스 뷰가 대체
