@@ -22,4 +22,8 @@ plain markdown) was unversioned; see `git log` for that history.
 - README install section lists both `-g` (all projects) and project-scope commands
 - LICENSE copyright holder is now "Taeyeon Yoon (rhino-ty)"
 
+### Fixed
+
+- README rubric section described a 4D / 10-point rubric for every medium. Games use 5D (+`systems`, `rewatch` → `replay`) on a 5-point scale with one decimal, as SKILL.md and `templates/game.md` already said
+
 [1.0.0]: https://github.com/rhino-ty/polymedia-review-skill/compare/017d819...HEAD
