@@ -148,8 +148,10 @@ Phase 3: 노트 생성 — 모드 A (구조+키워드) or 모드 B (문체 모�
 
 이 스킬은 단순 포맷이 아니라 **맥락 추론 + 절제된 개입**이 핵심이다.
 
-- ✅ 권장: Claude Opus 4.6 / Gemini 2.5 Pro / GPT-o3
+- ✅ 권장: 쓸 수 있는 가장 강한 모델 (the most capable model you have, e.g. Claude Opus)
 - ❌ 비권장: Haiku, Flash, mini 등 경량 모델
+
+Last verified: 2026-12
 
 ## 라이센스
 

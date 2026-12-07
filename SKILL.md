@@ -58,8 +58,10 @@ Claude의 작품 지식은 답을 주기 위한 것이 아니라, **어떤 질�
 이 스킬은 단순 포맷이 아니라 **맥락 추론 + 절제된 개입**이 핵심이다.
 표면 답변 아래의 의미를 읽고, 유도 없이 깊이를 끌어내는 질문 생성은 강한 추론을 요구한다.
 
-- 권장: **Claude Opus 4.6** / Gemini 2.5 Pro / GPT-o3
+- 권장: 쓸 수 있는 가장 강한 모델 (the most capable model you have, e.g. Claude Opus)
 - 비권장: Haiku, Flash, mini 등 경량 모델
+
+Last verified: 2026-12
 
 ---
 
