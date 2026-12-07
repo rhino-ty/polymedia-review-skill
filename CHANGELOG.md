@@ -12,6 +12,8 @@ plain markdown) was unversioned; see `git log` for that history.
 
 ### Added
 
+- `.claude-plugin/plugin.json`, so the skill installs as a Claude Code plugin from the `rhino-ty/skills` marketplace.
+
 - `metadata.version` in the SKILL.md frontmatter
 - "When to use" section in SKILL.md holding the full 8-language trigger table, the five trigger signals, and the do-not-trigger list
 

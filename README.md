@@ -63,6 +63,13 @@ npx skills add rhino-ty/polymedia-review-skill -g   # all projects (~/.claude/sk
 npx skills add rhino-ty/polymedia-review-skill      # this project only (.claude/skills)
 ```
 
+Or as a Claude Code plugin, from the [rhino-ty/skills](https://github.com/rhino-ty/skills) marketplace:
+
+```
+/plugin marketplace add rhino-ty/skills
+/plugin install polymedia-review-skill@rhino-ty
+```
+
 [vercel-labs/skills](https://github.com/vercel-labs/skills) CLI가 GitHub 레포에서 직접 SKILL.md를 가져와 Claude Code, Cursor, Codex 등 지원 에이전트에 설치한다. 그 밖의 옵션:
 
 - `-a <agent>` — 특정 에이전트에만 설치 (예: `claude-code`)

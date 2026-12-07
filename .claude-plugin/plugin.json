@@ -1,0 +1,20 @@
+{
+  "name": "polymedia-review-skill",
+  "version": "1.0.0",
+  "description": "Deep, Socratic review notes for books, games, movies and music, written in Obsidian format.",
+  "author": {
+    "name": "Taeyeon Yoon",
+    "url": "https://github.com/rhino-ty"
+  },
+  "homepage": "https://github.com/rhino-ty/polymedia-review-skill",
+  "repository": "https://github.com/rhino-ty/polymedia-review-skill",
+  "license": "MIT",
+  "keywords": [
+    "review",
+    "obsidian",
+    "notes"
+  ],
+  "skills": [
+    "./"
+  ]
+}
